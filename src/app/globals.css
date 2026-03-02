@@ -1,0 +1,47 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: 'Inter', ui-sans-serif, system-ui, -apple-system, sans-serif;
+}
+
+:root {
+  --background: #0a0a0a;
+  --foreground: #ededed;
+  --primary: #ff385c;
+  --primary-hover: #e31c5f;
+  --card-bg: rgba(255, 255, 255, 0.05);
+  --card-border: rgba(255, 255, 255, 0.1);
+}
+
+body {
+  color: var(--foreground);
+  background: var(--background);
+  font-family: var(--font-sans);
+}
+
+@layer utilities {
+  .glass-card {
+    @apply bg-white/5 backdrop-blur-md border border-white/10 rounded-2xl overflow-hidden transition-all duration-300;
+  }
+
+  .glass-header {
+    @apply sticky top-0 z-50 bg-black/60 backdrop-blur-lg border-b border-white/10;
+  }
+
+  .btn-primary {
+    @apply bg-[#ff385c] hover:bg-[#e31c5f] text-white font-semibold py-2 px-4 rounded-xl transition-colors duration-200;
+  }
+
+  .badge {
+    @apply px-2 py-1 rounded-md text-xs font-medium bg-white/10 text-white/80 border border-white/5;
+  }
+
+  .no-scrollbar::-webkit-scrollbar {
+    display: none;
+  }
+
+  .no-scrollbar {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+}
